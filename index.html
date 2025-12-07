@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio – Static Landing Page Concepts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+        --bg: #f9fafb;
+        --surface: #ffffff;
+        --card-bg: #ffffff;
+        --text: #1f2933;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --accent: #fb7185;
+        --accent-soft: #ffe4ec;
+        --radius-lg: 18px;
+        --radius-xl: 22px;
+        --shadow-soft: 0 16px 40px rgba(148, 163, 184, 0.25);
+        --container: 1120px;
+    }
+
+    * , *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 15px;
+        line-height: 1.6;
+        background:
+        radial-gradient(circle at 0% 0%, #fee2e2, transparent 55%),
+        radial-gradient(circle at 100% 0%, #e0f2fe, transparent 55%),
+        radial-gradient(circle at 50% 100%, #fae8ff, transparent 55%),
+        var(--bg);
+        color: var(--text);
+    }
+
+    .pf-root {
+        min-height: 100vh;
+    }
+
+    .pf-container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 26px 20px 40px;
+    }
+
+    /* 헤더 */
+    .pf-header {
+        margin-bottom: 22px;
+    }
+
+    .pf-badge {
+        display: inline-flex;
+        align-items: center;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1px solid #fecaca;
+        color: #b91c1c;
+        background-color: #fff7ed;
+    }
+
+    .pf-title {
+        margin: 12px 0 4px;
+        font-size: 24px;
+        letter-spacing: -0.03em;
+    }
+
+    .pf-subtitle {
+        margin: 0 0 10px;
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    .pf-note {
+        margin: 0;
+        font-size: 12px;
+        color: #9ca3af;
+    }
+
+    /* 카드 그리드 */
+    .pf-grid {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+    }
+
+    .pf-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        text-decoration: none;
+        color: inherit;
+        border-radius: var(--radius-xl);
+        background:
+        radial-gradient(circle at top left, rgba(254, 242, 242, 0.9), transparent 60%),
+        radial-gradient(circle at bottom right, rgba(239, 246, 255, 0.9), transparent 65%),
+        var(--card-bg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+        transition: transform 0.16s ease-out, box-shadow 0.16s ease-out, border-color 0.16s ease-out,
+                    background-color 0.16s ease-out;
+    }
+
+    .pf-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 50px rgba(148, 163, 184, 0.35);
+        border-color: #fb7185;
+        background:
+        radial-gradient(circle at top left, #fff1f2, transparent 60%),
+        radial-gradient(circle at bottom right, #eff6ff, transparent 65%),
+        var(--card-bg);
+    }
+
+    /* 캡처 이미지가 들어가는 대표 이미지 영역 */
+    .pf-thumb {
+    width: 100%;
+    
+    /* 원하는 비율로 조절 → 지금은 16:9 (높이 넉넉하게) */
+    aspect-ratio: 4 / 3;
+
+    /* 이미지 자동 크기 조정 */
+    background-size: cover;
+    background-position: top center;
+    background-repeat: no-repeat;
+
+    border-bottom: 1px solid #e5e7eb;
+    border-top-left-radius: var(--radius-xl);
+    border-top-right-radius: var(--radius-xl);
+
+    /* 부드러운 라운드 형태 유지 */
+    overflow: hidden;
+    }
+
+
+    .pf-body {
+        padding: 12px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .pf-label-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        color: #4b5563;
+    }
+
+    .pf-tag {
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid #fecaca;
+        background-color: #fff1f2;
+        color: #b91c1c;
+        white-space: nowrap;
+    }
+
+    .pf-index {
+        font-size: 11px;
+        color: #9ca3af;
+    }
+
+    .pf-card-title {
+        margin: 0;
+        font-size: 15px;
+        letter-spacing: -0.02em;
+    }
+
+    .pf-card-sub {
+        margin: 0;
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+    .pf-pill-row {
+        margin-top: 4px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .pf-pill {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background-color: #f9fafb;
+        border: 1px solid #e5e7eb;
+        color: #4b5563;
+        white-space: nowrap;
+    }
+
+    /* 대표 이미지들 – 필요하면 URL만 교체 */
+    .thumb-1 {
+        background-image: url("https://images.unsplash.com/photo-1522202195461-37c09715f34c?auto=format&fit=crop&w=900&q=80");
+    }
+    .thumb-2 {
+        background-image: url("https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=900&q=80");
+    }
+    .thumb-3 {
+        background-image: url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80");
+    }
+    .thumb-4 {
+        background-image: url("https://images.unsplash.com/photo-1526498460520-4c246339dccb?auto=format&fit=crop&w=900&q=80");
+    }
+    .thumb-5 {
+        background-image: url("https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=900&q=80");
+    }
+    .thumb-6 {
+        background-image: url("https://images.unsplash.com/photo-1508612761958-e931d843bddb?auto=format&fit=crop&w=900&q=80");
+    }
+    .thumb-7 {
+        background-image: url("https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=80");
+    }
+    .thumb-8 {
+        background-image: url("https://images.unsplash.com/photo-1589880960931-b463881f5e4f?auto=format&fit=crop&w=900&q=80");
+    }
+    .thumb-9 {
+        background-image: url("https://images.unsplash.com/photo-1517840933442-d2d1a05edb84?auto=format&fit=crop&w=900&q=80");
+    }
+    .thumb-10 {
+        background-image: url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80");
+    }
+    .thumb-11 {
+        background-image: url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80");
+    }
+
+    @media (max-width: 720px) {
+        .pf-container {
+        padding: 22px 14px 32px;
+        }
+    }
+    </style>
+
+</head>
+<body>
+  <div class="pf-root">
+    <div class="pf-container">
+      <header class="pf-header">
+        <span class="pf-badge">STATIC LANDING · UI CONCEPTS</span>
+        <h1 class="pf-title">Landing Page Concepts Index (11)</h1>
+        <p class="pf-subtitle">
+          한 페이지에서 모든 시안을 한눈에 볼 수 있도록 정리한 인덱스입니다.  
+          각 카드를 클릭하면 실제 데모 페이지 링크로 연결될 수 있도록 href만 교체해서 사용하세요.
+        </p>
+        <p class="pf-note">
+          · 1~5 : Modern / Corporate 계열 · 6~7 : Editorial / 감성 · 8~9 : Cute / Pastel · 10~11 : Tech / Dark / Extra
+        </p>
+      </header>
+
+      <main>
+        <section class="pf-grid">
+          <!-- 01 -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-1"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">A · Modern</span>
+                <span class="pf-index">Concept 01</span>
+              </div>
+              <h2 class="pf-card-title">Clean Corporate Landing</h2>
+              <p class="pf-card-sub">깔끔한 기업/서비스 소개용 1단 히어로 + 정보 섹션 랜딩</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">기업 소개</span>
+                <span class="pf-pill">심플 레이아웃</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 02 -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-2"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">A · Modern</span>
+                <span class="pf-index">Concept 02</span>
+              </div>
+              <h2 class="pf-card-title">SaaS Split Hero</h2>
+              <p class="pf-card-sub">좌측 카피 / 우측 모형 이미지를 사용한 SaaS 스타일 랜딩</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">SaaS</span>
+                <span class="pf-pill">앱/웹 서비스</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 03 -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-3"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">A · Modern</span>
+                <span class="pf-index">Concept 03</span>
+              </div>
+              <h2 class="pf-card-title">Service List Grid</h2>
+              <p class="pf-card-sub">여러 개의 서비스/프로세스를 카드 그리드로 나열한 페이지</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">서비스 나열</span>
+                <span class="pf-pill">그리드</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 04 -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-4"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">A · Modern</span>
+                <span class="pf-index">Concept 04</span>
+              </div>
+              <h2 class="pf-card-title">Brand Story Long Scroll</h2>
+              <p class="pf-card-sub">WHY → STORY → HOW 흐름의 롱 스크롤 브랜드 스토리 페이지</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">브랜드 스토리</span>
+                <span class="pf-pill">롱폼</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 05 -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-5"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">A · Modern</span>
+                <span class="pf-index">Concept 05</span>
+              </div>
+              <h2 class="pf-card-title">One-page Company</h2>
+              <p class="pf-card-sub">섹션 앵커 기반의 원페이지 회사 소개/서비스 페이지</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">원페이지</span>
+                <span class="pf-pill">회사 소개</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 06 -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-6"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">B · Editorial</span>
+                <span class="pf-index">Concept 06</span>
+              </div>
+              <h2 class="pf-card-title">CREST PAPER Lookbook</h2>
+              <p class="pf-card-sub">감성 문구 브랜드 룩북형 에디토리얼 랜딩</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">문구 브랜드</span>
+                <span class="pf-pill">룩북</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 07 -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-7"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">B · Editorial</span>
+                <span class="pf-index">Concept 07</span>
+              </div>
+              <h2 class="pf-card-title">GALLERY LUMEN Exhibition</h2>
+              <p class="pf-card-sub">흑백 사진전·갤러리 소개용 모노톤 잡지 스타일</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">전시 소개</span>
+                <span class="pf-pill">갤러리</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 08 -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-8"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">C · Cute / Pastel</span>
+                <span class="pf-index">Concept 08</span>
+              </div>
+              <h2 class="pf-card-title">Fluffy & Feathers</h2>
+              <p class="pf-card-sub">소형 반려동물 돌봄/매칭 플랫폼 랜딩</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">펫 서비스</span>
+                <span class="pf-pill">둥글둥글</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 09 -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-9"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">C · Cute / Pastel</span>
+                <span class="pf-index">Concept 09</span>
+              </div>
+              <h2 class="pf-card-title">MOCHI FRIENDS Goods</h2>
+              <p class="pf-card-sub">캐릭터 굿즈 & 스티커 브랜드 소개 페이지</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">캐릭터 굿즈</span>
+                <span class="pf-pill">굿즈 소개</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 10 -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-10"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">D · Tech / Neon</span>
+                <span class="pf-index">Concept 10</span>
+              </div>
+              <h2 class="pf-card-title">NOVA PULSE Monitoring</h2>
+              <p class="pf-card-sub">테크/다크/네온 스타일 인프라 모니터링 SaaS 랜딩</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">SaaS</span>
+                <span class="pf-pill">테크/다크</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 11 (추가/예비 슬롯) -->
+          <a class="pf-card" href="#">
+            <div class="pf-thumb thumb-11"></div>
+            <div class="pf-body">
+              <div class="pf-label-row">
+                <span class="pf-tag">Extra / Slot</span>
+                <span class="pf-index">Concept 11</span>
+              </div>
+              <h2 class="pf-card-title">Extra Concept / Reserved</h2>
+              <p class="pf-card-sub">추가 시안 또는 향후 확장용 슬롯으로 사용 가능</p>
+              <div class="pf-pill-row">
+                <span class="pf-pill">예비 시안</span>
+                <span class="pf-pill">링크 교체</span>
+              </div>
+            </div>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

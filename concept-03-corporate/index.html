@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LUMEN ACADEMY - 실무 중심 온·오프라인 아카데미</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="cg-root">
+      <!-- 헤더 -->
+      <header class="cg-header">
+        <div class="cg-container cg-header-inner">
+          <div class="cg-logo">
+            <span class="cg-logo-mark">LA</span>
+            <span class="cg-logo-text">LUMEN ACADEMY</span>
+          </div>
+
+          <nav class="cg-nav">
+            <a href="#courses" class="cg-nav-link">과정 소개</a>
+            <a href="#method" class="cg-nav-link">학습 방식</a>
+            <a href="#about" class="cg-nav-link">아카데미 소개</a>
+            <a href="#contact" class="cg-nav-link">문의 안내</a>
+          </nav>
+
+          <button class="cg-nav-toggle" aria-label="메뉴 열기">☰</button>
+        </div>
+      </header>
+
+      <!-- 메인 -->
+      <main>
+        <!-- 히어로 -->
+        <section class="cg-hero" id="top">
+          <div class="cg-hero-overlay"></div>
+          <div class="cg-container cg-hero-inner">
+            <div class="cg-hero-content">
+              <p class="cg-hero-badge">실무자·커리어 전환자를 위한 온·오프라인 아카데미</p>
+              <h1 class="cg-hero-title">
+                경력과 포트폴리오가
+                <br />
+                함께 쌓이는 실무 교육
+              </h1>
+              <p class="cg-hero-subtitle">
+                강의만 듣고 끝나지 않도록,
+                <br class="cg-only-desktop" />
+                실제 프로젝트 기반 커리큘럼으로 기획·디자인·개발 역량을 함께 키웁니다.
+              </p>
+              <div class="cg-hero-actions">
+                <a href="#courses" class="cg-btn cg-btn-primary">
+                  개설 과정 한눈에 보기
+                </a>
+                <a href="#contact" class="cg-btn cg-btn-secondary">
+                  수강 상담 안내 보기
+                </a>
+              </div>
+              <div class="cg-hero-meta">
+                <span>소수 정원·프로젝트 기반</span>
+                <span class="cg-dot">•</span>
+                <span>온라인/오프라인 선택 수강</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 카드 그리드: 개설 과정 -->
+        <section class="cg-section" id="courses">
+          <div class="cg-container">
+            <div class="cg-section-head">
+              <h2 class="cg-section-title">현재 개설 중인 주요 과정</h2>
+              <p class="cg-section-subtitle">
+                기초부터 실무 프로젝트까지, 단계별로 설계된 6개의 대표 과정을 소개합니다.
+              </p>
+            </div>
+
+            <!-- 필터 바 (디자인용, 기능 없음) -->
+            <div class="cg-filter-bar">
+              <div class="cg-filter-tabs">
+                <button class="cg-filter-tab cg-filter-tab-active">전체</button>
+                <button class="cg-filter-tab">기획</button>
+                <button class="cg-filter-tab">디자인</button>
+                <button class="cg-filter-tab">개발</button>
+              </div>
+              <div class="cg-filter-meta">
+                <span>정원 마감 시 조기 마감될 수 있습니다.</span>
+              </div>
+            </div>
+
+            <!-- 카드 그리드 -->
+            <div class="cg-grid">
+              <!-- 카드 1 -->
+              <article class="cg-card">
+                <div class="cg-card-image cg-card-image-1">
+                  <span class="cg-card-tag">Beginner</span>
+                </div>
+                <div class="cg-card-body">
+                  <h3 class="cg-card-name">디지털 마케팅 입문 4주 과정</h3>
+                  <p class="cg-card-desc">
+                    광고·콘텐츠·데이터 기본 구조를 이해하고, 채널 운영의 전체 흐름을 익힙니다.
+                  </p>
+                  <div class="cg-card-meta">
+                    <span class="cg-card-label">4주 · 주 2회 · 온라인</span>
+                    <span class="cg-card-label-sub">마케팅 기초</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 카드 2 -->
+              <article class="cg-card">
+                <div class="cg-card-image cg-card-image-2">
+                  <span class="cg-card-tag cg-card-tag-muted">Project</span>
+                </div>
+                <div class="cg-card-body">
+                  <h3 class="cg-card-name">브랜드 기획 & 캠페인 실습</h3>
+                  <p class="cg-card-desc">
+                    가상의 클라이언트를 설정하고 브랜드 콘셉트·캠페인 기획안을 완성합니다.
+                  </p>
+                  <div class="cg-card-meta">
+                    <span class="cg-card-label">6주 · 저녁반 · 오프라인</span>
+                    <span class="cg-card-label-sub">기획/전략</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 카드 3 -->
+              <article class="cg-card">
+                <div class="cg-card-image cg-card-image-3">
+                  <span class="cg-card-tag">Design</span>
+                </div>
+                <div class="cg-card-body">
+                  <h3 class="cg-card-name">UX/UI 디자인 포트폴리오 클래스</h3>
+                  <p class="cg-card-desc">
+                    웹/앱 화면 설계부터 와이어프레임, 하이파이 디자인까지 한 프로젝트로 정리합니다.
+                  </p>
+                  <div class="cg-card-meta">
+                    <span class="cg-card-label">8주 · 주 1회</span>
+                    <span class="cg-card-label-sub">포트폴리오 완성</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 카드 4 -->
+              <article class="cg-card">
+                <div class="cg-card-image cg-card-image-4">
+                  <span class="cg-card-tag">Dev</span>
+                </div>
+                <div class="cg-card-body">
+                  <h3 class="cg-card-name">프론트엔드 React 기초 집중반</h3>
+                  <p class="cg-card-desc">
+                    컴포넌트·라우팅·API 연동까지, 하나의 서비스 화면을 직접 구현해 보는 과정입니다.
+                  </p>
+                  <div class="cg-card-meta">
+                    <span class="cg-card-label">6주 · 야간반</span>
+                    <span class="cg-card-label-sub">입문 개발자</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 카드 5 -->
+              <article class="cg-card">
+                <div class="cg-card-image cg-card-image-5">
+                  <span class="cg-card-tag cg-card-tag-muted">Hybrid</span>
+                </div>
+                <div class="cg-card-body">
+                  <h3 class="cg-card-name">기획자·디자이너를 위한 노코드 빌드</h3>
+                  <p class="cg-card-desc">
+                    노코드 툴을 활용해 간단한 서비스 프로토타입을 만들고 테스트하는 법을 배웁니다.
+                  </p>
+                  <div class="cg-card-meta">
+                    <span class="cg-card-label">4주 · 주말반</span>
+                    <span class="cg-card-label-sub">노코드/툴 활용</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 카드 6 -->
+              <article class="cg-card">
+                <div class="cg-card-image cg-card-image-6">
+                  <span class="cg-card-tag">Career</span>
+                </div>
+                <div class="cg-card-body">
+                  <h3 class="cg-card-name">커리어 전환 1:1 멘토링 패키지</h3>
+                  <p class="cg-card-desc">
+                    이력·포트폴리오·면접 대비까지, 개인 상황에 맞는 로드맵을 함께 설계합니다.
+                  </p>
+                  <div class="cg-card-meta">
+                    <span class="cg-card-label">4회 · 온라인/대면 선택</span>
+                    <span class="cg-card-label-sub">커리어 코칭</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 학습 방식 / 특징 -->
+        <section class="cg-section cg-section-alt" id="method">
+          <div class="cg-container cg-about-grid">
+            <div>
+              <h2 class="cg-section-title">LUMEN ACADEMY의 학습 방식</h2>
+              <p class="cg-section-subtitle">
+                단순히 지식을 전달하는 강의가 아니라,
+                <br class="cg-only-desktop" />
+                실제로 써먹을 수 있는 결과물을 남기는 데 집중합니다.
+              </p>
+            </div>
+
+            <div class="cg-about-cards">
+              <div class="cg-about-card">
+                <h3>Project-based</h3>
+                <p>각 과정마다 하나 이상의 실전 프로젝트를 수행하며 결과물을 남깁니다.</p>
+              </div>
+              <div class="cg-about-card">
+                <h3>Small Group</h3>
+                <p>질문과 피드백이 충분히 오갈 수 있도록, 정원을 제한합니다.</p>
+              </div>
+              <div class="cg-about-card">
+                <h3>Mentor Support</h3>
+                <p>현업 멘토가 과제·포트폴리오에 대한 개별 피드백을 제공합니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 아카데미 소개 & 문의 안내(텍스트만, 기능 없음) -->
+        <section class="cg-section" id="about">
+          <div class="cg-container cg-about-grid">
+            <div>
+              <h2 class="cg-section-title">아카데미 소개</h2>
+              <p class="cg-section-subtitle">
+                LUMEN ACADEMY는 마케터·디자이너·개발자 등
+                <br class="cg-only-desktop" />
+                다양한 직무의 현업자가 직접 커리큘럼 설계에 참여하는 실무형 교육 공간입니다.
+              </p>
+              <p class="cg-section-subtitle">
+                기초를 다지는 입문자부터 커리어 전환·이직을 준비하는 실무자까지,
+                <br class="cg-only-desktop" />
+                각자의 속도에 맞춰 배울 수 있도록 과정을 구성했습니다.
+              </p>
+            </div>
+
+            <div id="contact">
+              <h3 class="cg-contact-title">수강 및 상담 안내</h3>
+              <ul class="cg-contact-list">
+                <li>운영 시간: 평일 11:00 ~ 20:00 / 토요일 11:00 ~ 17:00</li>
+                <li>이메일: hello@lumen-academy.com</li>
+                <li>카카오톡 채널: &quot;루멘아카데미&quot; 검색 후 1:1 채팅</li>
+                <li>위치: 서울 마포구 ○○로 00, 3층 (홍대입구역 도보 5분)</li>
+              </ul>
+              <p class="cg-contact-note">
+                모든 과정은 사전 예약제로 운영되며, 자세한 일정과 수강료는 이메일 또는
+                카카오톡 채널로 안내드립니다.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 푸터 -->
+      <footer class="cg-footer">
+        <div class="cg-container cg-footer-inner">
+          <p class="cg-footer-brand">© 2025 LUMEN ACADEMY</p>
+          <p class="cg-footer-meta">
+            본 페이지는 교육·아카데미 과정 소개를 위한 정적 데모 사이트입니다.
+          </p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
