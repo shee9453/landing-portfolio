@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prize Card Flip Landing Page Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #111827;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --radius-xl: 18px;
+      --shadow-soft: 0 20px 40px rgba(15, 23, 42, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #1d293b, #020617 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .page {
+      max-width: 1100px;
+      width: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.95),
+        rgba(15, 23, 42, 0.98)
+      );
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 32px 22px 32px;
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        padding: 40px 40px 36px;
+      }
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+
+    .headline-group {
+      max-width: 640px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.9);
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 32px;
+      }
+    }
+
+    .highlight {
+      color: var(--accent);
+    }
+
+    .sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 480px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .cta-group {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      color: #0b1120;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(22, 163, 74, 0.45);
+      transition: transform 0.13s ease, box-shadow 0.13s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 34px rgba(22, 163, 74, 0.6);
+    }
+
+    .btn-secondary {
+      font-size: 13px;
+      color: var(--muted);
+      border: none;
+      background: none;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: rgba(148, 163, 184, 0.5);
+      text-underline-offset: 3px;
+    }
+
+    .content {
+      display: grid;
+      gap: 26px;
+    }
+
+    @media (min-width: 900px) {
+      .content {
+        grid-template-columns: 1.3fr 1fr;
+        align-items: center;
+      }
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      padding-top: 150%;
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .card.is-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-xl);
+      backface-visibility: hidden;
+      background: radial-gradient(circle at top left, #1e293b, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 18px 30px rgba(15, 23, 42, 0.7);
+    }
+
+    .card-front {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .card-front span {
+      font-size: 22px;
+      margin-top: 6px;
+      color: var(--accent);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: radial-gradient(circle at top, #22c55e, #14532d);
+      color: #f9fafb;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .card-back-amount {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .card-back-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
+
+    .card-back-note {
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .aside {
+      background: radial-gradient(circle at top, #020617, #020617);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .aside-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .aside-list {
+      list-style: none;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .aside-list li {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 6px;
+      align-items: flex-start;
+    }
+
+    .aside-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.8);
+      margin-top: 5px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="headline-group">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Live Demo · Card Flip Interaction
+        </div>
+        <h1>
+          Reveal your <span class="highlight">prize</span> with a smooth
+          card flip.
+        </h1>
+        <p class="sub">
+          This demo shows a simple landing page hero with JavaScript-powered
+          prize cards. Click any card to flip and reveal the winning amount.
+        </p>
+      </div>
+      <div class="cta-group">
+        <button class="btn-primary" id="revealAny">
+          Flip all cards once
+        </button>
+        <button class="btn-secondary">
+          View code on GitHub
+        </button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div>
+        <div class="card-grid" id="cardGrid">
+          <div class="card" data-prize="$25">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                Tap to reveal
+                <span>?</span>
+              </div>
+              <div class="card-face card-back">
+                <div class="card-back-label">You won</div>
+                <div class="card-back-amount">$25</div>
+                <div class="card-back-note">Starter bonus</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-prize="$50">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                Tap to reveal
+                <span>?</span>
+              </div>
+              <div class="card-face card-back">
+                <div class="card-back-label">You won</div>
+                <div class="card-back-amount">$50</div>
+                <div class="card-back-note">Lucky streak</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" data-prize="$100">
+            <div class="card-inner">
+              <div class="card-face card-front">
+                Tap to reveal
+                <span>?</span>
+              </div>
+              <div class="card-face card-back">
+                <div class="card-back-label">You won</div>
+                <div class="card-back-amount">$100</div>
+                <div class="card-back-note">Top prize</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="hint">
+          Click any card to flip it. This effect is implemented with vanilla
+          JavaScript and CSS 3D transforms.
+        </p>
+      </div>
+
+      <aside class="aside">
+        <div class="aside-title">Implementation details</div>
+        <ul class="aside-list">
+          <li>
+            <span class="aside-bullet"></span>
+            <span>Pure HTML, CSS3, and JavaScript — no frameworks.</span>
+          </li>
+          <li>
+            <span class="aside-bullet"></span>
+            <span>3D flip animation using <code>transform: rotateY</code> and
+              <code>backface-visibility</code>.</span>
+          </li>
+          <li>
+            <span class="aside-bullet"></span>
+            <span>Each card toggles an <code>is-flipped</code> class on click.</span>
+          </li>
+          <li>
+            <span class="aside-bullet"></span>
+            <span>Responsive layout with CSS Grid, optimized for desktop and mobile.</span>
+          </li>
+        </ul>
+        <div class="footer-note">
+          Designed & coded for portfolio demonstration.
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    // Flip individual cards on click
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach((card) => {
+      card.addEventListener("click", () => {
+        card.classList.toggle("is-flipped");
+      });
+    });
+
+    // Button: flip all cards once
+    const revealAnyBtn = document.getElementById("revealAny");
+    let allRevealed = false;
+
+    revealAnyBtn.addEventListener("click", () => {
+      allRevealed = !allRevealed;
+      cards.forEach((card) => {
+        card.classList.toggle("is-flipped", allRevealed);
+      });
+      revealAnyBtn.textContent = allRevealed
+        ? "Reset all cards"
+        : "Flip all cards once";
+    });
+  </script>
+</body>
+</html>
